@@ -1,0 +1,14 @@
+flowchart LR
+    A[SharePoint: WAV保存] --> B[Logic Apps: 新規ファイル検知]
+    B --> C[Blob Storage: WAV保管]
+    C --> D[Azure AI Speech: 文字起こし]
+    D --> E[Azure OpenAI: タイトル要約]
+    E --> F[Cosmos DB: announcements保存]
+    F --> G[Static Web Apps: タイトル一覧]
+    G --> H[詳細画面: 原文表示]
+    H --> I[修正画面: 原文修正]
+    I --> F
+
+    J[SharePoint報告書] --> K[語彙抽出処理]
+    K --> L[Cosmos DB: dictionaries]
+    L --> D

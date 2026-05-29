@@ -1,0 +1,36 @@
+flowchart TB
+  subgraph Input[入力]
+    SP[SharePoint]
+  end
+
+  subgraph Orchestration[オーケストレーション]
+    LA[Azure Logic Apps]
+  end
+
+  subgraph AI[AI処理]
+    STT[Azure AI Speech]
+    SUM[Azure OpenAI]
+  end
+
+  subgraph Data[データ]
+    BLOB[Blob Storage]
+    COSMOS[(Cosmos DB)]
+    KV[Key Vault]
+  end
+
+  subgraph App[表示/運用]
+    SWA[Static Web Apps]
+    API[Azure Functions API]
+  end
+
+  SP --> LA
+  LA --> BLOB
+  LA --> STT
+  STT --> SUM
+  SUM --> COSMOS
+  COSMOS <--> API
+  SWA --> API
+  API --> KV
+  LA --> KV
+  STT --> KV
+  SUM --> KV
